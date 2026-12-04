@@ -246,7 +246,7 @@ function renderRetroPanel(retro) {
         </div>
         <div class="retro-row problem">
           <div class="retro-tag-col">
-            <span class="retro-pill problem">아쉬웠던 지점</span>
+            <span class="retro-pill problem">아쉬웠던 점</span>
           </div>
           <div class="retro-content-col">
             ${renderBulletItems(retro.problem)}

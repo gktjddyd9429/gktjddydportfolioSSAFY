@@ -85,10 +85,10 @@ function initHeroTyping() {
   if (!el) return;
 
   const words = [
-    '동작 원리 기반 실시간 성능 최적화',
-    'VR · 3D 그래픽스 파이프라인 직접 구현',
-    'AI · 모바일 데이터 분석 파이프라인 구축',
-    '협업과 반복 검증으로 끝까지 완주하는 실행력',
+    'URP 렌더 패스 개선 · VR 90fps 달성',
+    '순수 C++ · OpenGL 렌더링 파이프라인 구축',
+    'Android · MediaPipe · LLM 분석 서비스 구현',
+    '컴퓨터학부 복수전공 · SSAFY SW·AI 과정',
   ];
 
   let wi = 0, ci = 0, deleting = false;
