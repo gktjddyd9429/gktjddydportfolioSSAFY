@@ -1,0 +1,120 @@
+/* ============================================
+   tech-icons.css
+   인터랙티브 기술 스택 아이콘 그리드 & 상세 패널 (SSAFY 라이트 테마)
+   ============================================ */
+
+.tech-icon-stage {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.tech-icons-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.tech-icon-btn {
+  width: 122px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.2rem 0.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xs);
+  transition: all var(--transition-base);
+}
+
+@media (max-width: 560px) {
+  .tech-icon-btn {
+    width: calc(33.333% - 0.75rem);
+    min-width: 94px;
+  }
+}
+
+.tech-icon-btn:hover {
+  transform: translateY(-4px);
+  border-color: var(--ssafy-sky);
+  box-shadow: var(--shadow-md);
+}
+
+.tech-icon-btn.is-active {
+  border-color: var(--ssafy-blue);
+  background: var(--ssafy-blue-tint);
+  box-shadow: 0 0 0 3px rgba(27, 100, 218, 0.16), var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.tech-icon-btn.is-dimmed {
+  opacity: 0.55;
+}
+
+.tech-icon-btn.is-dimmed:hover {
+  opacity: 1;
+}
+
+.tib-icon-wrap {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tech-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.tib-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* 선택된 기술 한 줄 요약 바 (크래프톤 스타일 미니멀 구성) */
+.tech-detail-panel {
+  max-width: 960px;
+  margin: 0 auto var(--space-6);
+  background: var(--bg-card);
+  border: 1px solid var(--border-blue);
+  border-radius: var(--radius-lg);
+  padding: 0.9rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  animation: fadeUp 0.2s ease forwards;
+}
+
+.tech-detail-panel.open {
+  display: flex;
+}
+
+.tech-inline-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.68rem;
+  border-radius: var(--radius-sm);
+  background: var(--ssafy-blue-tint);
+  color: var(--ssafy-blue);
+  font-size: 0.84rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.tech-inline-desc {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.55;
+  text-align: center;
+}

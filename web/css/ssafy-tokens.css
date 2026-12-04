@@ -1,0 +1,112 @@
+/* ============================================
+   ssafy-tokens.css
+   SSAFY(삼성 청년 SW·AI 아카데미) 스타일 디자인 시스템 토큰
+   ============================================ */
+
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ─── 2026 SSAFY 공식 시그니처 컬러 (Aqua Cyan → Electric Cobalt → Soft Periwinkle) ─── */
+  --ssafy-navy:         #1334B8;   /* 딥 코발트 (호버/강조) */
+  --ssafy-royal:        #1640D6;   /* 진한 코발트 블루 */
+  --ssafy-blue:         #1F54FF;   /* SSAFY 메인 일렉트릭 블루 */
+  --ssafy-sky:          #24C8FF;   /* SSAFY 시그니처 아쿠아 시안 */
+  --ssafy-cyan:         #3CE2FF;   /* 밝은 아쿠아 포인트 */
+  --ssafy-periwinkle:   #7B9BFF;   /* 우측 소프트 블루-퍼플 */
+  --ssafy-blue-tint:    #ECF5FF;   /* 연한 스카이 블루 틴트 */
+  --ssafy-blue-tint-2:  #D6ECFF;   /* 호버용 블루 틴트 */
+
+  /* ─── 배경 & 서피스 (밝고 청량한 화이트/쿨그레이) ─── */
+  --bg-main:            #FFFFFF;
+  --bg-subtle:          #F4F8FF;
+  --bg-muted:           #E8F1FF;
+  --bg-card:            #FFFFFF;
+  --bg-dark:            #0F1D45;
+
+  /* ─── 텍스트 팔레트 ─── */
+  --text-primary:       #111827;
+  --text-secondary:     #4B5563;
+  --text-muted:         #6B7280;
+  --text-light:         #9CA3AF;
+  --text-inverse:       #FFFFFF;
+
+  /* ─── 상태 / 시맨틱 컬러 ─── */
+  --color-success:      #059669;
+  --color-success-bg:   #ECFDF5;
+  --color-warning:      #D97706;
+  --color-warning-bg:   #FFFBEB;
+  --color-danger:       #DC2626;
+  --color-danger-bg:    #FEF2F2;
+  --color-indigo:       #4F46E5;
+  --color-indigo-bg:    #EEF2FF;
+
+  /* ─── 그라디언트 (SSAFY 2026 메인 비주얼 실측 반영) ─── */
+  --grad-ssafy-hero:
+    radial-gradient(ellipse 60% 80% at 10% 35%, rgba(44, 232, 255, 0.92) 0%, rgba(44, 232, 255, 0) 68%),
+    radial-gradient(ellipse 55% 75% at 50% 48%, rgba(28, 76, 255, 0.96) 0%, rgba(28, 76, 255, 0) 70%),
+    radial-gradient(ellipse 58% 80% at 92% 70%, rgba(152, 180, 255, 0.92) 0%, rgba(152, 180, 255, 0) 72%),
+    linear-gradient(115deg, #22D4FF 0%, #1F54FF 48%, #7D9EFF 100%);
+  --grad-ssafy-primary: linear-gradient(90deg, #24C8FF 0%, #1F54FF 100%);
+  --grad-ssafy-bar:     linear-gradient(90deg, #24C8FF 0%, #1F54FF 60%, #7B9BFF 100%);
+  --grad-ssafy-soft:    linear-gradient(180deg, #F4F8FF 0%, #FFFFFF 100%);
+
+  /* ─── 경계선 ─── */
+  --border-light:       #E3ECFA;
+  --border-medium:      #C8D8F0;
+  --border-blue:        rgba(31, 84, 255, 0.32);
+
+  /* ─── 타이포그래피 (한·영·기호 자간 이질감 방지를 위해 Pretendard 단일 패밀리 통일) ─── */
+  --font-main:          'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-code:          'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* ─── 사이즈 스케일 ─── */
+  --text-xs:            0.75rem;
+  --text-sm:            0.875rem;
+  --text-base:          1rem;
+  --text-lg:            1.125rem;
+  --text-xl:            1.25rem;
+  --text-2xl:           1.5rem;
+  --text-3xl:           1.875rem;
+  --text-4xl:           2.25rem;
+  --text-5xl:           3rem;
+
+  /* ─── 스페이싱 ─── */
+  --space-1:            0.25rem;
+  --space-2:            0.5rem;
+  --space-3:            0.75rem;
+  --space-4:            1rem;
+  --space-5:            1.25rem;
+  --space-6:            1.5rem;
+  --space-8:            2rem;
+  --space-10:           2.5rem;
+  --space-12:           3rem;
+  --space-16:           4rem;
+  --space-20:           5rem;
+  --space-24:           6rem;
+
+  /* ─── 반경 ─── */
+  --radius-sm:          0.375rem;
+  --radius-md:          0.625rem;
+  --radius-lg:          1rem;
+  --radius-xl:          1.25rem;
+  --radius-2xl:         1.5rem;
+  --radius-full:        9999px;
+
+  /* ─── 그림자 ─── */
+  --shadow-xs:          0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm:          0 4px 12px rgba(15, 30, 70, 0.06);
+  --shadow-md:          0 10px 28px rgba(15, 30, 70, 0.08);
+  --shadow-lg:          0 18px 40px rgba(20, 40, 160, 0.12);
+  --shadow-modal:       0 25px 70px rgba(13, 27, 62, 0.35);
+
+  /* ─── 전환 ─── */
+  --transition-fast:    150ms ease;
+  --transition-base:    240ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow:    400ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ─── Z-Index ─── */
+  --z-nav:              100;
+  --z-overlay:          200;
+  --z-modal:            250;
+}

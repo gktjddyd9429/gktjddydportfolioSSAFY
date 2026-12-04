@@ -1,0 +1,748 @@
+/* ============================================
+   modal.css
+   프로젝트 상세 모달 (잘림 없는 Flex 구조, 균일한 자간·베이스라인 정렬)
+   ============================================ */
+
+#modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 27, 62, 0.62);
+  backdrop-filter: blur(6px);
+  z-index: var(--z-overlay);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-base);
+}
+
+#modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#project-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%) scale(0.98);
+  width: min(940px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  background: var(--bg-main);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-modal);
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+#project-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* 헤더 / 탭 / 푸터는 절대 세로로 눌리지 않도록 flex-shrink: 0 고정 */
+.modal-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 1.35rem 1.75rem 1.15rem;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.modal-subtitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  margin-top: 0.55rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  letter-spacing: -0.01em;
+}
+
+.modal-meta-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.modal-meta-chip strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.modal-close {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.modal-close:hover {
+  background: var(--ssafy-blue);
+  color: #FFFFFF;
+  border-color: var(--ssafy-blue);
+}
+
+/* 탭 바 (잘림 완전 방지) */
+.modal-tabs {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.75rem;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border-light);
+  overflow-x: auto;
+}
+
+.modal-tab {
+  flex-shrink: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--text-secondary);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.modal-tab:hover {
+  background: var(--bg-subtle);
+  color: var(--ssafy-blue);
+}
+
+.modal-tab.active {
+  background: var(--ssafy-blue-tint);
+  color: var(--ssafy-blue);
+  font-weight: 700;
+}
+
+/* 모달 본문 */
+.modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 1.75rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.modal-section {
+  scroll-margin-top: 1rem;
+}
+
+.modal-section-title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 2px solid var(--ssafy-blue-tint-2);
+}
+
+/* 미디어 영역 (확대 잘림 방지) */
+.overview-video-wrap {
+  margin-bottom: 1.25rem;
+}
+
+.overview-video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #0F172A;
+}
+
+.overview-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.overview-video-link {
+  text-align: right;
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.overview-hero {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.overview-hero img {
+  width: auto;
+  max-width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+
+.overview-summary-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.35rem;
+}
+
+.overview-lead {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  line-height: 1.72;
+  letter-spacing: -0.01em;
+}
+
+.overview-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.overview-meta-item {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.overview-meta-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ssafy-blue);
+  letter-spacing: -0.01em;
+}
+
+.overview-meta-val {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+
+/* ─── 기술 도입 배경 및 설계 판단 ─── */
+.tradeoff-box {
+  margin-top: 1.15rem;
+  padding: 1.25rem 1.35rem;
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+}
+
+.tradeoff-heading {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ssafy-royal);
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.015em;
+}
+
+.tradeoff-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.tradeoff-item {
+  padding: 0.8rem 1rem;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--ssafy-blue);
+}
+
+.tradeoff-tech {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.01em;
+}
+
+.tradeoff-reason {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.62;
+  letter-spacing: -0.01em;
+}
+
+/* ─── 문제 해결 과정 카드 (자연스러운 엔지니어링 흐름) ─── */
+.case-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 1.15rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.case-card:last-child {
+  margin-bottom: 0;
+}
+
+.case-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.case-num {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--ssafy-blue-tint);
+  color: var(--ssafy-blue);
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.case-header h4 {
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+
+/* 3단 전후 변화 요약 바 */
+.case-metrics-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr 1fr;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+}
+
+.case-metric-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.case-metric-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: -0.01em;
+}
+
+.case-metric-step strong {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.case-metric-step.after strong {
+  color: var(--ssafy-blue);
+}
+
+.case-metric-step.delta strong {
+  color: var(--color-success);
+}
+
+.case-metric-arrow {
+  font-weight: 700;
+  color: var(--ssafy-sky);
+  font-size: 1rem;
+  text-align: center;
+}
+
+/* ─── 공통 불릿 리스트 (짧고 시원한 줄간격 + 핵심어 강조) ─── */
+.clean-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+}
+
+.clean-bullets li {
+  position: relative;
+  padding-left: 0.95rem;
+  font-size: 0.91rem;
+  color: var(--text-secondary);
+  line-height: 1.68;
+}
+
+.clean-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ssafy-sky);
+}
+
+.clean-bullets li strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* ─── 문제 해결 과정 가로형 행 (한눈에 구분되는 좌측 라벨 + 우측 단문 불릿) ─── */
+.case-rows {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-light);
+}
+
+.case-row-item {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.case-row-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0.2rem;
+}
+
+.case-row-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  margin-top: 0.1rem;
+}
+
+.case-row-badge.neutral {
+  background: #F1F5F9;
+  color: #475569;
+}
+
+.case-row-badge.accent {
+  background: var(--ssafy-blue-tint);
+  color: var(--ssafy-blue);
+}
+
+.case-row-badge.result {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+/* ─── 회고 및 개선 방향 (답답한 3열 대신 시원한 가로 1열 카드) ─── */
+.retro-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.retro-row {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 1.15rem;
+  align-items: start;
+  padding: 1.1rem 1.25rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+}
+
+.retro-row.keep {
+  border-left: 4px solid var(--ssafy-blue);
+}
+
+.retro-row.problem {
+  border-left: 4px solid var(--color-warning);
+}
+
+.retro-row.try {
+  border-left: 4px solid var(--color-success);
+}
+
+.retro-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.retro-pill.keep {
+  background: var(--ssafy-blue-tint);
+  color: var(--ssafy-blue);
+}
+
+.retro-pill.problem {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.retro-pill.try {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+/* ─── 상세 구현 블록 ─── */
+.impl-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.impl-card:last-child {
+  margin-bottom: 0;
+}
+
+.impl-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.impl-card-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ssafy-royal);
+  letter-spacing: -0.015em;
+}
+
+.impl-text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.6rem;
+  padding-left: 0.9rem;
+  position: relative;
+}
+
+.impl-text strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.impl-text::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.64rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ssafy-sky);
+}
+
+.impl-figure {
+  margin: 0.9rem 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+}
+
+.impl-figure img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  background: #0F172A;
+}
+
+.impl-figure.natural img {
+  max-height: none;
+  width: auto;
+  margin: 0 auto;
+}
+
+.impl-figcaption {
+  padding: 0.55rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.impl-code-link {
+  color: var(--ssafy-blue);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.impl-code-link:hover {
+  text-decoration: underline;
+}
+
+/* Before/After 비교 슬라이더 */
+.compare-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-medium);
+  margin: 0.9rem 0;
+  user-select: none;
+  background: #0F172A;
+}
+
+.compare-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.compare-before-wrap {
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  overflow: hidden;
+  border-right: 2px solid #FFFFFF;
+}
+
+.compare-before-wrap img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.compare-slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 4;
+}
+
+.compare-label {
+  position: absolute;
+  top: 12px;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: rgba(13, 27, 62, 0.82);
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 700;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.compare-label.left { left: 12px; }
+.compare-label.right { right: 12px; }
+
+/* 모달 푸터 */
+.modal-footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.95rem 1.75rem;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border-light);
+}
+
+.modal-footer-links {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .overview-meta-grid,
+  .case-row-item,
+  .retro-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .case-metrics-bar {
+    grid-template-columns: 1fr;
+  }
+  .case-metric-arrow {
+    transform: rotate(90deg);
+  }
+  .modal-header,
+  .modal-tabs,
+  .modal-body,
+  .modal-footer {
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
+  }
+}

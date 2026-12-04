@@ -1,0 +1,734 @@
+/* ============================================
+   components.css
+   SSAFY 스타일 버튼, 배지, 필터 탭, 카드, 타임라인, 체크리스트
+   ============================================ */
+
+/* ─── 버튼 ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+  white-space: nowrap;
+}
+
+.btn-sm {
+  font-size: 0.8rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-primary {
+  background: var(--ssafy-blue);
+  color: var(--text-inverse);
+  box-shadow: 0 4px 14px rgba(27, 100, 218, 0.28);
+}
+
+.btn-primary:hover {
+  background: var(--ssafy-royal);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(20, 40, 160, 0.32);
+}
+
+.btn-hero-primary {
+  background: #FFFFFF;
+  color: var(--ssafy-royal);
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.btn-hero-primary:hover {
+  background: var(--ssafy-blue-tint);
+  transform: translateY(-2px);
+}
+
+.btn-hero-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.btn-hero-secondary:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: var(--ssafy-blue-tint);
+  color: var(--ssafy-blue);
+  border: 1px solid rgba(27, 100, 218, 0.16);
+}
+
+.btn-secondary:hover {
+  background: var(--ssafy-blue-tint-2);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: var(--bg-main);
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
+}
+
+.btn-outline:hover {
+  border-color: var(--ssafy-blue);
+  color: var(--ssafy-blue);
+  background: var(--ssafy-blue-tint);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-medium);
+}
+
+/* ─── 배지 ─── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.28rem 0.68rem;
+  border-radius: var(--radius-full);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.badge-blue {
+  background: var(--ssafy-blue-tint);
+  color: var(--ssafy-blue);
+}
+
+.badge-royal {
+  background: var(--ssafy-royal);
+  color: #FFFFFF;
+}
+
+.badge-sky {
+  background: rgba(51, 150, 244, 0.12);
+  color: #0284C7;
+}
+
+.badge-ghost {
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+}
+
+.badge-hero {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.78rem;
+}
+
+/* 엔지니어링 4대 핵심 가치 배지 */
+.badge-problem {
+  background: #EBF4FF;
+  color: #1B64DA;
+}
+
+.badge-deepdive {
+  background: #EEF2FF;
+  color: #4338CA;
+}
+
+.badge-ownership {
+  background: #ECFDF5;
+  color: #047857;
+}
+
+.badge-collab {
+  background: #FFF7ED;
+  color: #C2410C;
+}
+
+/* ─── 필터 탭 ─── */
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-10);
+}
+
+.filter-tab {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-main);
+  border: 1px solid var(--border-light);
+  padding: 0.58rem 1.25rem;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+  white-space: nowrap;
+}
+
+.filter-tab:hover {
+  border-color: var(--ssafy-sky);
+  color: var(--ssafy-blue);
+}
+
+.filter-tab.active {
+  background: var(--ssafy-blue);
+  color: #FFFFFF;
+  border-color: var(--ssafy-blue);
+  box-shadow: 0 4px 12px rgba(27, 100, 218, 0.25);
+}
+
+/* ─── 프로젝트 카드 (전 카드 규격·수평 라인 픽셀 통일) ─── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  cursor: pointer;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-blue);
+}
+
+.card-thumbnail {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--bg-muted);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.card-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* 세로형·정사각형 썸네일 잘림 방지 (전체 이미지 노출) */
+.card-thumbnail.thumb-contain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.card-thumbnail.thumb-contain.dark-frame {
+  background: #0B1220;
+}
+
+.card-thumbnail.thumb-contain.light-frame {
+  background: #EEF4FF;
+}
+
+.card-thumbnail.thumb-contain img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+/* 이오름 모바일 앱 3화면 가로 배치 (잘림 0%) */
+.card-thumbnail.thumb-multi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #EAF3FF 0%, #F4F8FF 100%);
+}
+
+.card-thumbnail.thumb-multi img {
+  width: auto;
+  height: 100%;
+  max-width: 31%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(15, 30, 70, 0.12);
+  background: #FFFFFF;
+}
+
+.card-thumbnail.thumb-contain .card-thumbnail-overlay,
+.card-thumbnail.thumb-multi .card-thumbnail-overlay {
+  display: none;
+}
+
+.project-card:hover .card-thumbnail img {
+  transform: scale(1.04);
+}
+
+.card-thumbnail-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13, 27, 62, 0.04) 40%, rgba(13, 27, 62, 0.42) 100%);
+  pointer-events: none;
+}
+
+.card-type-badge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 2;
+}
+
+.card-play-btn {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ssafy-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.card-thumbnail-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #EBF4FF 0%, #DCEBFF 100%);
+  color: var(--ssafy-royal);
+  font-weight: 700;
+}
+
+.card-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+/* 1줄 고정 메타 (기술 + 기간) */
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+  height: 26px;
+}
+
+.card-engine-badge {
+  max-width: 72%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.card-period {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 1줄 고정 역량 배지 */
+.card-values {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+  height: 24px;
+  overflow: hidden;
+}
+
+/* 1줄 고정 제목 */
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-top: 0.7rem;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-title-kr {
+  color: var(--text-muted);
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+/* 3줄 정확히 고정된 설명 슬롯 */
+.card-desc {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  margin-top: 0.45rem;
+  line-height: 1.58;
+  height: calc(0.86rem * 1.58 * 3);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: keep-all;
+}
+
+/* 2줄 높이 고정 성과 박스 */
+.card-achievement {
+  margin-top: 0.8rem;
+  padding: 0.55rem 0.75rem;
+  min-height: 54px;
+  max-height: 54px;
+  background: var(--ssafy-blue-tint);
+  border-left: 3px solid var(--ssafy-blue);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ssafy-royal);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.card-achievement span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 1줄 고정 기술 태그 */
+.card-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  margin-top: 0.8rem;
+  margin-bottom: 1rem;
+  height: 26px;
+  overflow: hidden;
+}
+
+/* 항상 카드 맨 아래 수평 정렬되는 푸터 */
+.card-footer {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card-links {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* ─── About 핵심 소개 블록 (한눈에 구분되는 카드형) ─── */
+.about-story-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.about-story-item {
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--ssafy-blue);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+
+.about-story-tag {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ssafy-blue);
+  margin-bottom: 0.35rem;
+  white-space: nowrap;
+}
+
+.about-story-item p {
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+  line-height: 1.72;
+  margin-bottom: 0;
+}
+
+.about-story-item strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* ─── 타임라인 (학력 및 활동) ─── */
+.timeline {
+  position: relative;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--ssafy-blue-tint-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1.87rem;
+  top: 0.38rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--ssafy-blue);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 3px var(--ssafy-blue-tint-2);
+}
+
+.timeline-date {
+  font-family: var(--font-code);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ssafy-blue);
+  margin-bottom: 0.15rem;
+}
+
+.timeline-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.timeline-desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-top: 0.15rem;
+}
+
+/* ─── 실무 역량 검증 체크리스트 ─── */
+.readiness-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-sm);
+  max-width: 900px;
+  margin: 0 auto var(--space-12);
+}
+
+.readiness-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.readiness-header h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.readiness-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+.readiness-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.readiness-item:hover {
+  border-color: var(--border-blue);
+  background: #FFFFFF;
+}
+
+.readiness-check {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-top: 0.1rem;
+}
+
+.readiness-check.core {
+  background: var(--ssafy-blue);
+  color: #FFFFFF;
+}
+
+.readiness-check.plus {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border: 1px solid rgba(5, 150, 105, 0.25);
+}
+
+.readiness-text {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+.readiness-text strong {
+  display: block;
+  color: var(--text-primary);
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+/* ─── 4대 핵심 가치 카드 ─── */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+}
+
+.value-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.value-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--grad-ssafy-bar);
+}
+
+.value-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-blue);
+}
+
+.value-keyword {
+  font-family: var(--font-main);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ssafy-blue);
+  margin-bottom: 0.25rem;
+}
+
+.value-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.value-desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-4);
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.value-evidences {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-light);
+}
+
+.value-evidences li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+.value-evidences li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--ssafy-sky);
+  font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-grid,
+  .readiness-list,
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+  .readiness-card {
+    padding: var(--space-5);
+  }
+}
